@@ -1821,3 +1821,30 @@ html.motion-ready .reveal-item.is-revealed {
     animation: none;
   }
 }
+
+/* ============================================================
+   文章内视频：与正文卡片同一套圆角 / 描边 / 阴影
+   ============================================================ */
+.post-content video.post-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 2.2rem 0 0.6rem;
+  background: #000;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.post-content .video-caption {
+  margin: 0 0 2rem;
+  color: var(--tx-faint);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.post-content .video-caption::before {
+  content: "▸ ";
+  color: var(--green);
+}

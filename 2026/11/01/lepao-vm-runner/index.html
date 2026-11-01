@@ -1,0 +1,919 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=dark>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#080a09">
+  <meta name="author" content="dusash">
+  <meta name="keywords" content="博客,记录,学习,随笔">
+  
+    <meta name="description" content="学校要的是每周那几公里，我要的是别在雨里绕操场转圈。这两件事看起来只能二选一，但其实还有第三条路——把”跑”这件事挪进一个虚拟的房间里，让 App 自己跟自己去跑。 试过电脑上的安卓模拟器，闪退；试过直接在真机上开虚拟定位，一进乐跑就被弹警告。最后稳定下来的方案是纯手机端的两件套：光速虚拟机 + Fake Location。 先看一遍实际效果，45 秒，从虚拟机里点开始跑步到屏幕上弹出”上传成功”">
+<meta property="og:type" content="article">
+<meta property="og:title" content="免跑步打卡：把乐跑交给一台虚拟机">
+<meta property="og:url" content="https://dusash.github.io/2026/11/01/lepao-vm-runner/index.html">
+<meta property="og:site_name" content="dusash 的博客">
+<meta property="og:description" content="学校要的是每周那几公里，我要的是别在雨里绕操场转圈。这两件事看起来只能二选一，但其实还有第三条路——把”跑”这件事挪进一个虚拟的房间里，让 App 自己跟自己去跑。 试过电脑上的安卓模拟器，闪退；试过直接在真机上开虚拟定位，一进乐跑就被弹警告。最后稳定下来的方案是纯手机端的两件套：光速虚拟机 + Fake Location。 先看一遍实际效果，45 秒，从虚拟机里点开始跑步到屏幕上弹出”上传成功”">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-01T13:30:00.000Z">
+<meta property="article:modified_time" content="2026-11-01T13:21:51.914Z">
+<meta property="article:author" content="dusash">
+<meta property="article:tag" content="折腾">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>免跑步打卡：把乐跑交给一台虚拟机 - dusash 的博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"dusash.github.io","root":"/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 58vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>dusash</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/workbench/" target="_self">
+                <i class="iconfont icon-app-fill"></i>
+                <span>工作台</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/workbench/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-app-fill"></i>
+                  <span>工作台</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner"
+     style="background: url('/img/hero-poster.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.55)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">免跑步打卡：把乐跑交给一台虚拟机</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-01 21:30" pubdate>
+          2026年11月1日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          17 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">免跑步打卡：把乐跑交给一台虚拟机</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>学校要的是每周那几公里，我要的是别在雨里绕操场转圈。这两件事看起来只能二选一，但其实还有第三条路——把”跑”这件事挪进一个虚拟的房间里，让 App 自己跟自己去跑。</p>
+<p>试过电脑上的安卓模拟器，闪退；试过直接在真机上开虚拟定位，一进乐跑就被弹警告。最后稳定下来的方案是纯手机端的两件套：<strong>光速虚拟机 + Fake Location</strong>。</p>
+<p>先看一遍实际效果，45 秒，从虚拟机里点开始跑步到屏幕上弹出”上传成功”：</p>
+<video class="post-video" controls playsinline preload="metadata">
+  <source src="/video/lepao-vm-runner.mp4" type="video/mp4">
+  你的浏览器不支持 video 标签。
+</video>
+
+<p class="video-caption">全程不需要开电脑，手机放桌上，人可以去洗个澡。</p>
+
+<span id="more"></span>
+
+<h2 id="一、先说结论：为什么这个方案不容易被查"><a href="#一、先说结论：为什么这个方案不容易被查" class="headerlink" title="一、先说结论：为什么这个方案不容易被查"></a>一、先说结论：为什么这个方案不容易被查</h2><p>很多人的第一反应是”装个虚拟定位不就完了”，然后打开乐跑，弹窗警告，甚至直接封号。</p>
+<p>原因在于，乐跑启动的时候会扫两样东西：</p>
+<ul>
+<li>系统设置里有没有打开”允许模拟位置”；</li>
+<li>后台有没有挂着定位修改类的软件。</li>
+</ul>
+<p>两个都中了，直接判定违规。</p>
+<p>虚拟机的思路，是把这两件事从乐跑的视野里挪出去：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">真机（系统层）<br> ├─ Fake Location ──► 伪造 GPS 坐标<br> │<br> └─ 光速虚拟机（Android 7.1，独立沙箱）<br>      └─ 步道乐跑：只拿到坐标，扫不到外面装了什么<br></code></pre></td></tr></table></figure>
+
+<p>乐跑被关在沙箱里，它能看到的只有虚拟机内部的进程列表；它拿到的坐标来自真机，而真机的定位服务在它看来一切正常。检测环境是干净的。</p>
+<p>不过这里得说清楚：<strong>这不是”破解”，只是把被检测的面缩小了。</strong> 如果学校真的去看轨迹本身的合理性——配速突变、步频缺失、GPS 抖动模式——这条路线照样经不起细看。所以速度别设得太夸张，下面会讲到。</p>
+<h2 id="二、准备清单"><a href="#二、准备清单" class="headerlink" title="二、准备清单"></a>二、准备清单</h2><ul>
+<li>一部安卓手机（本文以红米 &#x2F; 澎湃 HyperOS 为例，华为、OPPO、vivo 大同小异）</li>
+<li><strong>Fake Location</strong>（虚拟定位）</li>
+<li><strong>光速虚拟机</strong>（应用商店或官网都有，镜像选 <strong>Android 7.1</strong>，免费、兼容性最好）</li>
+<li><strong>步道乐跑</strong>，以及微信 &#x2F; QQ（登录用）</li>
+</ul>
+<h2 id="三、四步配好"><a href="#三、四步配好" class="headerlink" title="三、四步配好"></a>三、四步配好</h2><h3 id="第一步：给真机开”模拟位置应用”权限"><a href="#第一步：给真机开”模拟位置应用”权限" class="headerlink" title="第一步：给真机开”模拟位置应用”权限"></a>第一步：给真机开”模拟位置应用”权限</h3><p>这是整条链路的地基，少这一步后面全是空转。</p>
+<ol>
+<li><strong>打开开发者模式</strong>：设置 → 我的设备 → 全部参数与信息 → 连续点「OS 版本」7 次，直到屏幕提示”您已处于开发者模式”；</li>
+<li><strong>授权</strong>：返回设置 → 更多设置 → 开发者选项 → 往下找到「选择模拟位置信息应用」；</li>
+<li>在列表里勾选 <strong>Fake Location</strong>。</li>
+</ol>
+<h3 id="第二步：在-Fake-Location-里画一条操场"><a href="#第二步：在-Fake-Location-里画一条操场" class="headerlink" title="第二步：在 Fake Location 里画一条操场"></a>第二步：在 Fake Location 里画一条操场</h3><ol>
+<li>打开 Fake Location，左上角 <strong>☰</strong> → <strong>路线模拟</strong>；</li>
+<li>右下角 <strong>+</strong>，在地图上找到学校操场；</li>
+<li>顺着跑道轮廓点 4~6 个点，连成一个封闭的环；</li>
+<li><strong>参数</strong>：<ul>
+<li>移动速度设成 <strong>3.8 ~ 4.2 m&#x2F;s</strong>（约 14 km&#x2F;h，差不多是正常体测的配速）；</li>
+<li>勾选「循环运行」；</li>
+</ul>
+</li>
+<li>保存路线，点 <strong>▶ 启动模拟</strong>。通知栏出现常驻提示，才算真的生效了。</li>
+</ol>
+<p>速度这块别贪快。超过 5 m&#x2F;s 的配速在数据上太扎眼，跑出来的轨迹一看就是假的。</p>
+<h3 id="第三步：配置光速虚拟机"><a href="#第三步：配置光速虚拟机" class="headerlink" title="第三步：配置光速虚拟机"></a>第三步：配置光速虚拟机</h3><ol>
+<li>打开光速虚拟机，启动 <strong>Android 7.1</strong> 系统；</li>
+<li>主界面点「导入应用」；</li>
+<li>把真机上的 <strong>步道乐跑</strong> 和 <strong>微信 &#x2F; QQ</strong> 导进去；</li>
+<li>在虚拟机里登录账号，进到跑步准备页。</li>
+</ol>
+<h3 id="第四步：开跑，以及别急着关"><a href="#第四步：开跑，以及别急着关" class="headerlink" title="第四步：开跑，以及别急着关"></a>第四步：开跑，以及别急着关</h3><ol>
+<li>在虚拟机里点乐跑的「开始跑步」；<ul>
+<li>注意：虚拟机读位置有 <strong>20 ~ 30 秒的同步延迟</strong>，蓝点一开始不动是正常的，等半分钟它就会自己顺着线跑起来。</li>
+</ul>
+</li>
+<li>里程和打卡点满足学校要求之后，<strong>严格按这个顺序</strong>：<ul>
+<li>先在虚拟机里点「结束跑步」；</li>
+<li>等屏幕弹出「上传成功」；</li>
+<li>最后才退出虚拟机、关掉 Fake Location。</li>
+</ul>
+</li>
+</ol>
+<p>顺序反了，这一趟就白跑了。</p>
+<h2 id="四、进阶：路线不用每次都重画"><a href="#四、进阶：路线不用每次都重画" class="headerlink" title="四、进阶：路线不用每次都重画"></a>四、进阶：路线不用每次都重画</h2><p>乐跑每次都会在全校范围内随机刷 3~5 个打卡点。很多人以为每次都得对着当天的点重新画一遍线，其实有省事的做法。</p>
+<h3 id="技巧一：全校大环线，一次画好管一学期"><a href="#技巧一：全校大环线，一次画好管一学期" class="headerlink" title="技巧一：全校大环线，一次画好管一学期"></a>技巧一：全校大环线，一次画好管一学期</h3><p>打卡点虽然是随机的，但基本都落在几条主干道、图书馆、食堂、操场附近。</p>
+<ul>
+<li>花一次时间，在 Fake Location 里画一条串联全校主要道路的<strong>大闭环</strong>（2 ~ 2.5 公里）；</li>
+<li>存成”全校通用路线”；</li>
+<li>之后每次直接启动这条，它会自己绕学校跑一圈，<strong>大概率把当天的点全吃掉</strong>。</li>
+</ul>
+<h3 id="技巧二：摇杆补点"><a href="#技巧二：摇杆补点" class="headerlink" title="技巧二：摇杆补点"></a>技巧二：摇杆补点</h3><p>如果跑完发现偏僻角落还漏了一个：</p>
+<ul>
+<li>打开 Fake Location 的「位置模拟」摇杆；</li>
+<li>轻推一下，或者直接在地图上点那个打卡点，让位置瞬移过去；</li>
+<li>打完立刻切回正常路线。</li>
+</ul>
+<h2 id="五、几个踩过的坑"><a href="#五、几个踩过的坑" class="headerlink" title="五、几个踩过的坑"></a>五、几个踩过的坑</h2><p><strong>Q：为什么电脑上的安卓模拟器打不开乐跑？</strong></p>
+<p>现在的版本带了针对 x86 架构和模拟器硬件特征的检测，容易直接闪退。真机里跑虚拟机是 ARM 原生执行，反而更安全。</p>
+<p><strong>Q：装 Fake Location 提示”风险应用”？</strong></p>
+<p>涉及系统底层定位的工具普遍会被安全中心误报。开飞行模式断网安装，装完再联网，然后给它悬浮窗权限。</p>
+<p><strong>Q：虚拟机在后台被系统杀了？</strong></p>
+<p>进虚拟机里的 设置 → 开发者选项，打开 <strong>「停止限制子进程」</strong>；再把光速虚拟机加进手机电池优化的白名单。</p>
+<hr>
+<blockquote>
+<p><strong>免责声明</strong>：本文只讨论 Android 虚拟化、沙箱隔离和地理位置 API 的工作方式，供技术学习参考。学校的规矩该守还是得守——真要锻炼，绕操场跑两圈比什么都实在。</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%8A%98%E8%85%BE/" class="category-chain-item">折腾</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%8A%98%E8%85%BE/" class="print-no-link">#折腾</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>免跑步打卡：把乐跑交给一台虚拟机</div>
+      <div>https://dusash.github.io/2026/11/01/lepao-vm-runner/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>dusash</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月1日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/10/28/ringing-rain-3/" title="铃声消失的雨夜（下）">
+                        <span class="hidden-mobile">铃声消失的雨夜（下）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/hero-video.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
